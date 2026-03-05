@@ -20,6 +20,9 @@
     </button>
   </div>
 
+
+
+
   <div class="card">
     <h1>Scenario 3: Watch a "ref(object)"</h1>
     <h2>Name: {{ wizard2.name }}</h2>
@@ -37,7 +40,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 
-let message = ref('Hello, Watchers!')
+let message = ref('Hello watchers')
 
 
 let number = ref(1)
@@ -66,14 +69,18 @@ let wizard1 = ref({
     core: 'Phoenix feather',
     wood: 'Holly'
   }
-})
+}
+)
 
 function changeWizard1Wand() {
   wizard1.value.wand = {
     core: 'Dragon heartstring',
     wood: 'Vine'
   }
+
 }
+
+
 
 watch(
   () => wizard1.value.name,
@@ -98,7 +105,8 @@ watch(
   { deep: true }
 )
 
-// Scenario 3: Watch a ref(object)
+
+
 let wizard2 = ref({
   id: 1003,
   name: 'Ron Weasley',
@@ -131,8 +139,7 @@ watch(
   { deep: true }
 )
 
-
-
+ 
 
 watch(
   [number, () => wizard1.value.name, wizard2],
