@@ -1,7 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-
-
 import Home from '@/views/Home.vue'
 import BlogPosts from '@/views/BlogPosts.vue'
 import About from '@/views/About.vue'
@@ -15,11 +13,27 @@ import { isAuthenticated } from '@/apis/auth'
 
 
 
+
 const router = createRouter({
 
 
   history: createWebHistory(),
+  
+  scrollBehavior(to, from, savedPosition) {
+    const scrollBehaviorOptions = {
+      top: 0,
+      behavior: 'smooth',
+    }
 
+    if (to.meta.scrollToElement) {
+      scrollBehaviorOptions.el = to.meta.scrollToElement
+    }
+
+    
+    return savedPosition ?? scrollBehaviorOptions
+  },
+
+  
   routes: [
     {
       path: '/',
@@ -56,7 +70,10 @@ const router = createRouter({
                 default: BlogPost,
                 sidebar: Ads,
               },
-              meta: { requiresAuth: true },
+              meta: {
+                requiresAuth: true,
+                scrollToElement: '.blog-posts-layout',
+              },
             },
           ],
         },
@@ -70,13 +87,13 @@ const router = createRouter({
     },
     {
       path: '/login',
+
       name: 'login',
       component: Login,
       meta: { requiresAuth: false },
     },
     {
-      path: '/:pathMatch(.*)*', 
-
+      path: '/:pathMatch(.*)*',
       name: 'notFound',
       component: NotFound,
       meta: { requiresAuth: false },
@@ -94,10 +111,9 @@ router.beforeEach((to, from) => {
 })
 
 
+
 router.afterEach((to, from) => {
   console.log(`Successfully navigated to: ${to.fullPath}`)
 })
-
-
 
 export default router
