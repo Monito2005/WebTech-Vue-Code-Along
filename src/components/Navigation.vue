@@ -1,26 +1,17 @@
 <template>
     <nav>
-        <router-link :to="{ name: 'home' }">Home</router-link>
-        <router-link :to="{ name: 'blogPosts' }">Blog Posts</router-link>
-
-
-
-        <a href="#" @click.prevent="goToAbout" :class="{ 'router-link-active': $route.name === 'about' }">
-            About
-        </a>
-
+        <router-link v-for="route in navRoutes" :key="route.path" :to="route.path">
+            {{ route.meta.title }}
+        </router-link>
     </nav>
 </template>
 
 <script setup>
+import { useNavStore } from '@/stores/navStore'
 
-import { useRouter } from 'vue-router';
+const { navRoutes } = useNavStore() 
 
-const router = useRouter();
 
-function goToAbout() {
-    router.push({ name: 'about' });
-}
 </script>
 
 <style lang="scss" scoped>
@@ -46,5 +37,4 @@ nav {
         transform: translateY(-2px);
     }
 }
-
 </style>
