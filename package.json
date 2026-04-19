@@ -1,5 +1,5 @@
 {
-  "name": "castillo-learn-vue3-with-bingyang",
+  "name": "learn-vue-3-with-bingyang",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,16 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.5.29",
-    "vue-router": "^5.0.4"
+    "animate.css": "^4.1.1",
+    "vue": "^3.4.21",
+    "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.4",
-    "sass": "^1.99.0",
-    "vite": "^7.3.1",
-    "vite-plugin-vue-devtools": "^8.0.6"
-  },
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "@vitejs/plugin-vue": "^5.0.4",
+    "sass": "^1.85.1",
+    "vite": "^5.1.6"
   }
 }
